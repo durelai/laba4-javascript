@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .Main {
+            margin-top: 10px;
+            margin-left: 10px;
+            width: 300px;
+            border: 1px solid black;
+        }
+
+        .RabPole {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .MaxMin {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            align-items: flex-end;
+        }
+
+        .MinNum {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+            width: 100%;
+            justify-content: flex-end;
+        }
+
+        .GenerateButton {
+            background-color: blue;
+            width: 100%;
+            color: yellow;
+        }
+        label {
+            font-weight: normal;
+            color: #666;
+            margin-right: 5px;
+            margin-bottom: 0;
+        }
+        input {
+            width: 50px;
+            padding: 0;
+            border: none;
+            border-bottom: 1px solid #ccc;
+            background: transparent;
+            text-align: right;
+        }
+        .Num
+        {
+            font-size: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="Main">
+        <div class="RabPole">
+            <div class="Num">6</div>
+            <div class="MaxMin">
+                <div class="MinNum">
+                    <label>Min</label>
+                    <input type="number" class="minnum" value="1">
+                </div>
+                <div class="MaxNum">
+                    <label>Max</label>
+                    <input type="number" class="maxnum" value="10">
+                </div>
+            </div>
+        </div>
+        <button class="GenerateButton">GENERATE</button>
+    </div>
+    <script>
+        let numPole = document.querySelector('.Num')
+        let minNum = document.querySelector('.minnum')
+        let maxNum = document.querySelector('.maxnum')
+        let btn = document.querySelector('.GenerateButton')
+
+        function MaxMin()
+        {
+            let max = maxNum.value
+            let min = minNum.value
+
+            let RandomChislo = Math.floor(Math.random() * (max - min + 1) + min);
+            numPole.textContent = RandomChislo
+        }
+        btn.addEventListener('click',MaxMin);
+        MaxMin()
+    </script>
+</body>
+
+</html>

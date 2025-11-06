@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML, CSS, JS Info Box</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #f5ede3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      display: flex;
+      border: 1px solid #5f6b7b;
+      background-color: #f9f4ee;
+      width: 750px;
+      box-shadow: 0 0 2px rgba(0,0,0,0.2);
+    }
+
+    .sidebar {
+      background-color: #3f618c;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 0;
+      width: 80px;
+      text-align: center;
+    }
+
+    .menu {
+      padding: 10px 0;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+
+    .menu:hover {
+      background-color: rgba(255,255,255,0.15);
+    }
+
+    .menu.active {
+      background-color: rgba(255, 255, 255, 0.1);
+      font-weight: bold;
+    }
+
+    .content {
+      padding: 15px 20px;
+      font-size: 15px;
+      color: #333;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="sidebar">
+      <div class="menu active" data-topic="html">HTML</div>
+      <div class="menu" data-topic="css">CSS</div>
+      <div class="menu" data-topic="js">JS</div>
+    </div>
+    <div class="content" id="content">
+      <p><b>Hypertext Markup Language (HTML)</b> is the standard markup language for creating web pages and web applications. With Cascading Style Sheets (CSS) and JavaScript, it forms a triad of cornerstone technologies for the World Wide Web.</p>
+      <p>Web browsers receive HTML documents from a web server or from local storage and render the documents into multimedia web pages. <b>HTML</b> describes the structure of a web page semantically and originally included cues for the appearance of the document.</p>
+    </div>
+  </div>
+
+  <script>
+    const topics = {
+      html: `
+        <b>Hypertext Markup Language (HTML)</b>
+      `,
+      css: `
+        <p><b>Cascading Style Sheets (CSS)</b>
+      `,
+      js: `
+        <p><b>JavaScript (JS)</b> 
+      `
+    };
+
+    const menus = document.querySelectorAll('.menu');
+    const content = document.getElementById('content');
+
+    menus.forEach(menu => {
+      menu.addEventListener('click', () => {
+        menus.forEach(m => m.classList.remove('active'));
+        menu.classList.add('active');
+
+        const topic = menu.dataset.topic;
+        content.innerHTML = topics[topic];
+      });
+    });
+  </script>
+</body>
+</html>

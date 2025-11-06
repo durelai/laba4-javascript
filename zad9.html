@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .main {
+            display: flex;
+            flex-direction: column;
+            height: 70px;
+            width: 300px;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        progress {
+            width: 90%;
+            height: 20px;
+            border-radius: 2px;
+        }
+
+        button {
+            margin-top: 5px;
+            width: 90%;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main">
+        <progress id="progress" max="100" value="0"></progress>
+        <button id="buttonprecent">Add 5 prcent</button>
+    </div>
+    <script>
+        let progress = document.getElementById('progress')
+        let button = document.getElementById('buttonprecent')
+        let pr = 5
+
+        function PrecentButton()
+        {
+            if(progress.value < 100)
+            {
+                progress.value += pr
+            }
+            console.log(progress.value)
+        }
+        button.addEventListener("click",PrecentButton)
+    </script>
+</body>
+
+</html>

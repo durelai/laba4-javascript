@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <button id="buttonfilter">Filter</button>
+    <input type="number" id="inputid">
+    <button id="reset">Reset</button>
+    <input type="checkbox" name="flag" id="marry">marry
+    <script>
+        let customers = [
+            {
+                'id': 1,
+                'f_name': 'Abby',
+                'l_name': 'Thomas',
+                'gender': 'M',
+                'married': true,
+                'age': 32,
+                'expense': 500,
+                'purchased': ['Shampoo', 'Toys', 'Book']
+            },
+            {
+                'id': 2,
+                'f_name': 'Jerry',
+                'l_name': 'Tom',
+                'gender': 'M',
+                'married': true,
+                'age': 64,
+                'expense': 100,
+                'purchased': ['Stick', 'Blade']
+            },
+            {
+                'id': 3,
+                'f_name': 'Dianna',
+                'l_name': 'Cherry',
+                'gender': 'F',
+                'married': true,
+                'age': 22,
+                'expense': 1500,
+                'purchased': ['Lipstik', 'Nail Polish', 'Bag', 'Book']
+            },
+            {
+                'id': 4,
+                'f_name': 'Dev',
+                'l_name': 'Currian',
+                'gender': 'M',
+                'married': true,
+                'age': 82,
+                'expense': 90,
+                'purchased': ['Book']
+            },
+            {
+                'id': 5,
+                'f_name': 'Maria',
+                'l_name': 'Gomes',
+                'gender': 'F',
+                'married': false,
+                'age': 7,
+                'expense': 300,
+                'purchased': ['Toys']
+            },
+        ]
+
+        const myTable = document.createElement("table");
+        myTable.id = "myTable"; 
+
+        // Extract the headers for the table
+        const headers = Object.keys(customers[0]);
+
+        // Create and fill the header
+        const thead = document.createElement("thead");
+        for (header of headers) {
+            const th = document.createElement("th");
+            th.textContent = header;
+            thead.append(th);
+        }
+
+        myTable.append(thead);
+
+        // Create and fill the rows of the table
+        for (customer of customers) {
+            const newRow = document.createElement("tr");
+            for (header of headers) {
+                const td = document.createElement("td");
+                td.textContent = customer[header];
+                newRow.append(td);
+            }
+            myTable.append(newRow);
+        }
+
+        document.body.append(myTable);
+
+        let button = document.getElementById('buttonfilter')
+        let input = document.getElementById('inputid')
+        const table = document.querySelector('#myTable')
+        let resetbnt = document.getElementById('reset')
+        const index = 5;
+        let savetable = table.innerHTML
+        function Filter() {
+            for (let i = 0; i < table.rows.length; i++) {
+
+                const ageCell = table.rows[i].cells[5];
+                const age = parseInt(ageCell.textContent);
+                if (age < parseInt(input.value)) {
+                    table.rows[i].remove()
+                }
+            }
+        }
+        function Reset() {
+            table.innerHTML = savetable;
+        }
+        button.addEventListener('click', Filter)
+        resetbnt.addEventListener('click', Reset)
+        let Marry = document.getElementById('marry')
+
+        function isMarry()
+        {
+            for(let j = 0; j < table.rows.length;j++)
+            {
+                const marryRows = table.rows[j].cells[4]
+                if(marryRows.textContent.trim() == 'false')
+                {
+                    table.rows[j].remove()
+                }
+
+            }
+        }
+        Marry.addEventListener('click',isMarry)
+    </script>
+</body>
+
+</html>
